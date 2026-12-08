@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#102c35" />
+  <meta name="description" content="BriefReady turns a project request into an editable brief, clear scope gaps, and questions to clarify with a client." />
+  <title>BriefReady — Project brief review</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="BriefReady home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>brief<span class="brand-light">ready</span></span>
+    </a>
+    <div class="topbar-meta"><span class="privacy-dot" aria-hidden="true"></span> Your text stays in this browser</div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> PROJECT BRIEF REVIEW</div>
+      <h1 id="page-title">Start with a clearer<br /><em>project brief.</em></h1>
+      <p class="intro-copy">Paste a client request. BriefReady separates what’s clear from what needs a conversation, then gives you an editable brief to take forward.</p>
+      <div class="flow" aria-label="Four steps">
+        <span><b>01</b> Paste</span><i aria-hidden="true"></i><span><b>02</b> Review</span><i aria-hidden="true"></i><span><b>03</b> Clarify</span><i aria-hidden="true"></i><span><b>04</b> Share</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="BriefReady workspace">
+      <div class="input-panel panel">
+        <div class="panel-heading">
+          <div><span class="step-label">STEP 01</span><h2>Paste the request</h2></div>
+          <button id="sample-button" class="text-button" type="button">Try an example <span aria-hidden="true">↗</span></button>
+        </div>
+        <label class="sr-only" for="request-input">Client project request</label>
+        <textarea id="request-input" maxlength="5000" placeholder="Paste the message you received from your client…" spellcheck="true"></textarea>
+        <div class="input-footer"><span id="char-count">0 / 5,000</span><span class="input-note">Nothing is uploaded or saved.</span></div>
+        <div id="input-error" class="error-message" role="alert" hidden>Please paste a project request first.</div>
+        <div class="actions-row">
+          <button id="analyze-button" class="primary-button" type="button"><span>Review request</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          <button id="clear-button" class="quiet-button" type="button">Clear</button>
+        </div>
+        <div class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span><span><strong>Private by design.</strong> The review runs on this page. Your client’s text is not sent to a server.</span></div>
+      </div>
+
+      <div id="empty-state" class="empty-panel panel" aria-live="polite">
+        <div class="empty-illustration" aria-hidden="true"><div class="doc-sheet"><span></span><span></span><span></span><b>?</b></div><div class="spark spark-one">✳</div><div class="spark spark-two">✳</div></div>
+        <div class="empty-kicker">A better starting point</div>
+        <h2>Your review will appear here.</h2>
+        <p>We’ll keep the original request close, surface missing decisions, and create a draft you can shape yourself.</p>
+        <div class="empty-tags"><span>Confirmed</span><span>Unclear</span><span>Missing</span></div>
+      </div>
+
+      <div id="results" class="results" hidden>
+        <div class="results-heading">
+          <div><span class="step-label">STEP 02 — YOUR REVIEW</span><h2>Here’s what the request says.</h2><p>Check every suggestion against the original before sharing.</p></div>
+          <button id="copy-all-button" class="secondary-button" type="button"><span aria-hidden="true">▣</span> Copy review</button>
+        </div>
+
+        <section class="original-card panel" aria-labelledby="original-title">
+          <div class="card-title-row"><div><span class="section-index">A</span><h3 id="original-title">Original request</h3></div><span class="source-tag">SOURCE TEXT</span></div>
+          <blockquote id="original-quote"></blockquote>
+        </section>
+
+        <div class="review-grid">
+          <section class="review-card confirmed-card panel" aria-labelledby="confirmed-title">
+            <div class="card-title-row"><div><span class="status-dot confirmed-dot"></span><h3 id="confirmed-title">Confirmed</h3></div><span id="confirmed-count" class="count-pill">0</span></div>
+            <p class="card-helper">Details stated clearly in the request.</p>
+            <ul id="confirmed-list" class="detail-list"></ul>
+          </section>
+          <section class="review-card unclear-card panel" aria-labelledby="unclear-title">
+            <div class="card-title-row"><div><span class="status-dot unclear-dot"></span><h3 id="unclear-title">Unclear wording</h3></div><span id="unclear-count" class="count-pill">0</span></div>
+            <p class="card-helper">Words that could mean different things.</p>
+            <ul id="unclear-list" class="detail-list"></ul>
+          </section>
+          <section class="review-card missing-card panel" aria-labelledby="missing-title">
+            <div class="card-title-row"><div><span class="status-dot missing-dot"></span><h3 id="missing-title">Still to decide</h3></div><span id="missing-count" class="count-pill">0</span></div>
+            <p class="card-helper">Useful decisions the request hasn’t answered.</p>
+            <ul id="missing-list" class="detail-list"></ul>
+          </section>
+        </div>
+
+        <section class="draft-section panel" aria-labelledby="draft-title">
+          <div class="draft-heading">
+            <div><span class="step-label">STEP 03 — MAKE IT YOURS</span><h2 id="draft-title">Shape the draft.</h2><p>Everything below is editable. Keep unknowns open until your client confirms them.</p></div>
+            <button id="copy-brief-button" class="small-copy" type="button"><span aria-hidden="true">▣</span> Copy brief</button>
+          </div>
+          <label class="field-label" for="brief-output">EDITABLE PROJECT BRIEF</label>
+          <textarea id="brief-output" class="editable-field brief-field" rows="6" aria-label="Editable project brief"></textarea>
+          <div class="draft-lower-grid">
+            <div class="draft-subsection">
+              <div class="subsection-heading"><div><span class="section-index">B</span><h3>Deliverables checklist</h3></div><button id="copy-checklist-button" class="inline-copy" type="button">Copy</button></div>
+              <p class="card-helper">Tick items as you confirm them. Edit the text if needed.</p>
+              <div id="checklist" class="checklist"></div>
+            </div>
+            <div class="draft-subsection">
+              <div class="subsection-heading"><div><span class="section-index">C</span><h3>Questions for the client</h3></div><button id="copy-questions-button" class="inline-copy" type="button">Copy</button></div>
+              <p class="card-helper">Choose the questions that matter for this project.</p>
+              <div id="questions" class="question-list"></div>
+            </div>
+          </div>
+          <div class="final-actions"><div><span class="privacy-dot" aria-hidden="true"></span><span>Review and edit before sharing.</span></div><button id="copy-final-button" class="primary-button" type="button">Copy edited brief <span class="button-arrow" aria-hidden="true">→</span></button></div>
+        </section>
+        <footer class="results-footer"><span>BRIEFREADY</span><span>Rule-based suggestions · You stay in control</span><button id="new-review-button" type="button">Start a new review</button></footer>
+      </div>
+    </section>
+
+    <footer class="page-footer"><span>BriefReady <span class="footer-separator">/</span> A clearer start for better projects</span><span>Individual participant: Syed Fariha · CodeCrafters India 2026</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
